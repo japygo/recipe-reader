@@ -1,6 +1,5 @@
 package com.japygo.recipereader.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -10,34 +9,36 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import com.japygo.recipereader.ui.AppColors
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = AppColors.Primary80,
+    secondary = AppColors.Secondary80,
+    tertiary = AppColors.Primary60,
+    background = AppColors.BackgroundDark,
+    surface = AppColors.SurfaceDark,
+    onPrimary = AppColors.Black,
+    onSecondary = AppColors.Black,
+    onBackground = AppColors.White,
+    onSurface = AppColors.White,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = AppColors.Primary100,
+    secondary = AppColors.Secondary100,
+    tertiary = AppColors.Primary40,
+    background = AppColors.White,
+    surface = AppColors.SurfaceLight,
+    onPrimary = AppColors.White,
+    onSecondary = AppColors.Black,
+    onBackground = AppColors.Black,
+    onSurface = AppColors.Gray1,
 )
 
 @Composable
 fun RecipeReaderTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
