@@ -12,11 +12,11 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.japygo.recipereader.core.navigation.Route
 import com.japygo.recipereader.presentation.contacts.ContactsScreen
 import com.japygo.recipereader.presentation.gallery.GalleryScreen
@@ -27,7 +27,7 @@ import com.japygo.recipereader.presentation.recipe.RecipeListScreen
 fun MainScreen(
     viewModel: MainViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     Scaffold(
         bottomBar = {
